@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مكتبة الورقة</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f5f1; color: #203c30; font: 18px/1.8 Arial, sans-serif; }
+    main { max-width: 960px; margin: auto; padding: 24px 18px; }
+    header, section { background: white; padding: 22px; margin-bottom: 22px; border-radius: 10px; }
+    h1, h2, h3 { line-height: 1.5; }
+    h1 { margin-top: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 22px; }
+    a { color: #225a43; text-underline-offset: 4px; }
+    .intro { color: #dedede; background: white; }
+    .books { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    article { padding: 16px; border: 1px solid #d2ddd4; border-radius: 8px; }
+    article img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .price { color: #9d3318; font-size: 26px; font-weight: bold; }
+    form { display: grid; gap: 14px; }
+    input, select, button { max-width: 100%; padding: 12px; font: inherit; }
+    input, select { width: 100%; border: 1px solid #7c9384; border-radius: 5px; background: white; color: #203c30; }
+    button { border: 0; border-radius: 5px; background: #275e46; color: white; cursor: pointer; min-height: 46px; }
+    :focus-visible { outline: 3px solid #b66e14; outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    #total { min-height: 32px; }
+    footer { font-size: 15px; }
+    @media (max-width: 650px) { .books { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>مكتبة الورقة</h1>
+      <p class="intro">نختار لك حكايات تستحق القراءة، وكتباً تفتح نافذة على الخيال. في مكتبة الورقة تجد رفيقاً لأوقات الهدوء ومساحة لاكتشاف أفكار جديدة.</p>
+    </header>
+    <nav aria-label="قائمة الروابط">
+      <a href="#books">الكتب</a>
+      <a href="#order">طلب كتاب</a>
+      <a href="htp://www.qou.edu">جامعة القدس المفتوحة</a>
+      <a href="index.html">صفحة المقرر</a>
+    </nav>
+    <section id="books">
+      <h2>كتب من عالم الخيال</h2>
+      <div class="books">
+        <article>
+          <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&amp;fit=max&amp;w=600&amp;q=80" alt="مجموعة كتب" width="600" height="900">
+          <h3>رسائل إلى شجرة بعيدة</h3>
+          <p>رواية بقلم ليان الورّاق عن الصداقة والذاكرة.</p>
+          <p>السعر: 20 شيكلاً</p>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&amp;fit=max&amp;w=600&amp;q=80" alt="كتب متنوعة للقراءة" width="600" height="388">
+          <h3>مدينة خلف النافذة</h3>
+          <p>قصص بقلم سامر الحبر عن تفاصيل مدينة بعيدة.</p>
+          <p>السعر: 30 شيكلاً</p>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&amp;fit=max&amp;w=600&amp;q=80" alt="كتب مرتبة على رف" width="600" height="400">
+          <h3>خرائط الضوء الهادئ</h3>
+          <p>نصوص بقلم نور السطور عن الرحلات والاكتشاف.</p>
+          <p>السعر: 25 شيكلاً</p>
+        </article>
+      </div>
+    </section>
+    <section id="order">
+      <h2>طلب كتاب</h2>
+      <p>استخدم اسماً ورقماً غير حقيقيين</p>
+      <p>أدخل الاسم، ثم الهاتف، ثم اختر الكتاب، ثم أدخل الكمية.</p>
+      <p id="price">أجرة التوصيل: 5 شواكل لكل طلب.</p>
+      <form action="site.html" method="get">
+        <input type="text" name="name" required>
+        <input type="tel" name="phone" required>
+        <select id="book" name="book">
+          <option value="20">رسائل إلى شجرة بعيدة — 20 شيكلاً</option>
+          <option value="30">مدينة خلف النافذة — 30 شيكلاً</option>
+          <option value="25">خرائط الضوء الهادئ — 25 شيكلاً</option>
+        </select>
+        <input type="number" id="quantity" name="quantity" value="1" step="1" required>
+        <div class="actions">
+          <button type="button" onclick="calculateTotal()">احسب المجموع</button>
+          <button type="submit">إرسال الطلب</button>
+        </div>
+        <p id="total" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section>
+      <h2>تواصل معنا</h2>
+      <button type="button" onclick="showContact()">إظهار معلومات التواصل</button>
+      <div id="contactInfo" hidden>
+        <p>مدينة الحكايات، شارع الورق، مبنى 12.</p>
+        <p>البريد: <bdi>hello@alwaraqa.example</bdi></p>
+        <p>الهاتف: <bdi>000-000-0000</bdi></p>
+      </div>
+    </section>
+    <footer>مكتبة خيالية؛ الكتب والمؤلفون وبيانات التواصل غير حقيقية. الصور من Unsplash.</footer>
+  </main>
+  <script>
+    function calculateTotal() {
+      const price = document.getElementById('book').value;
+      const delivery = '5';
+      const quantity = Number(document.getElementById('quantity').value);
+      const subtotal = String(Number(price) * quantity);
+      const total = subtotal + delivery;
+      document.getElementById('total').textContent = 'المجموع: ' + total + ' شيكلاً';
+    }
+    function showContact() {
+      document.getElementById('contactinfo').hidden = false;
+    }
+  </script>
+</body>
+</html>
